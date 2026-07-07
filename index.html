@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>TNPSC Mentor</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -209,6 +209,76 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--paper);color:var(
 
 
 
+
+
+/* ── CLOUD SYNC ── */
+.sync-status-bar{display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:var(--rsm);font-size:.75rem;font-weight:600;margin-bottom:14px}
+.sync-status-bar.ok{background:var(--green-light);color:var(--green)}
+.sync-status-bar.off{background:var(--paper);color:var(--muted);border:1px solid var(--border)}
+.sync-status-bar.err{background:var(--red-light);color:var(--red)}
+.sync-status-bar.ing{background:rgba(13,27,62,.07);color:var(--ink)}
+.sync-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.sync-dot.ok{background:var(--green)}.sync-dot.off{background:var(--muted)}
+.sync-dot.err{background:var(--red)}.sync-dot.ing{background:var(--gold);animation:pulse .8s ease infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.sync-topbar-dot{width:7px;height:7px;border-radius:50%;position:absolute;top:10px;right:10px;display:none}
+.sync-topbar-dot.show{display:block}.sync-topbar-dot.ok{background:var(--green)}
+.sync-topbar-dot.ing{background:var(--gold);animation:pulse .8s ease infinite}
+.sync-section{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:14px}
+.sync-hd{padding:13px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:9px}
+.sync-hd h3{font-size:.9rem;font-weight:700}
+.sync-bd{padding:16px}
+.sync-user-card{background:linear-gradient(135deg,var(--ink),#1a2f5e);border-radius:var(--rsm);padding:12px 14px;color:#fff;display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.sync-avatar{width:38px;height:38px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;flex-shrink:0}
+.sync-user-name{font-weight:700;font-size:.88rem}
+.sync-user-sub{font-size:.7rem;opacity:.6;margin-top:2px}
+.sync-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.steps-box{background:var(--paper);border-radius:var(--rsm);padding:13px 14px;margin-bottom:13px}
+.steps-box h4{font-size:.8rem;font-weight:700;margin-bottom:9px;color:var(--ink)}
+.step-row{display:flex;gap:9px;margin-bottom:8px;align-items:flex-start;font-size:.76rem;line-height:1.5}
+.step-num{width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:800;flex-shrink:0;margin-top:1px}
+.token-input-wrap{position:relative;margin-bottom:10px}
+.token-toggle{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--muted);font-size:.8rem}
+
+/* ── ANSWER COMPARISON (improved review) ── */
+.ans-compare{display:flex;align-items:center;gap:7px;margin:5px 0}
+.ans-bubble{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:800;flex-shrink:0}
+.ans-bubble.user-wrong{background:var(--red);color:#fff}
+.ans-bubble.user-correct{background:var(--green);color:#fff}
+.ans-bubble.user-skip{background:var(--amber-light);color:var(--amber);border:2px dashed var(--amber)}
+.ans-bubble.key-ans{background:var(--green-light);color:var(--green);border:2px solid var(--green)}
+.ans-arrow{font-size:.85rem;color:var(--muted)}
+.ans-label{font-size:.65rem;color:var(--muted);font-weight:600;text-align:center;margin-top:2px}
+.review-item{flex-wrap:wrap;gap:8px}
+/* ── BACKUP & RESTORE ── */
+.backup-hero{background:linear-gradient(135deg,var(--ink),#1a2f5e);border-radius:var(--r);padding:22px;color:#fff;margin-bottom:18px;display:flex;align-items:center;gap:18px}
+.backup-icon-wrap{width:64px;height:64px;background:rgba(255,255,255,.1);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:2rem;flex-shrink:0}
+.backup-hero h2{font-size:1rem;font-weight:800;margin-bottom:4px}
+.backup-hero p{font-size:.78rem;opacity:.65;line-height:1.5}
+.backup-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.bk-stat{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px 12px;text-align:center}
+.bk-stat-val{font-size:1.4rem;font-weight:800;line-height:1;margin-bottom:4px}
+.bk-stat-lbl{font-size:.68rem;color:var(--muted);font-weight:600}
+.backup-section{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:14px}
+.backup-section-hd{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.backup-section-hd h3{font-size:.9rem;font-weight:700}
+.backup-section-bd{padding:18px}
+.backup-info-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:.82rem}
+.backup-info-row:last-child{border-bottom:none}
+.backup-info-lbl{color:var(--muted);font-weight:600;font-size:.75rem}
+.backup-info-val{font-weight:700}
+.backup-drop{border:2px dashed var(--border);border-radius:var(--r);padding:28px 16px;text-align:center;cursor:pointer;transition:all .15s;background:#fafaf8;margin-bottom:14px}
+.backup-drop:hover,.backup-drop.over{border-color:var(--green);background:var(--green-light)}
+.backup-drop.loaded{border-color:var(--green);background:var(--green-light)}
+.backup-drop-icon{font-size:2rem;margin-bottom:8px}
+.backup-preview{background:var(--paper);border:1px solid var(--border);border-radius:var(--rsm);padding:14px;margin-bottom:14px;display:none}
+.backup-preview h4{font-size:.82rem;font-weight:700;margin-bottom:10px}
+.bp-row{display:flex;justify-content:space-between;font-size:.78rem;padding:5px 0;border-bottom:1px solid var(--border)}
+.bp-row:last-child{border-bottom:none}
+.warn-box{background:#FEF3C7;border:1px solid #FDE68A;border-radius:var(--rsm);padding:11px 14px;font-size:.76rem;color:#78350F;line-height:1.55;margin-bottom:14px;display:flex;gap:8px}
+.last-backup-badge{display:inline-flex;align-items:center;gap:5px;background:var(--green-light);color:var(--green);padding:4px 10px;border-radius:999px;font-size:.72rem;font-weight:700}
+.never-badge{background:#FEF3C7;color:#92400E}
+@media(max-width:600px){.backup-stats{grid-template-columns:repeat(2,1fr)}}
 /* ── PWA INSTALL BANNER ── */
 .install-banner{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(135deg,#0D1B3E,#1a2f5e);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px;z-index:9999;box-shadow:0 -4px 20px rgba(0,0,0,.3);transform:translateY(100%);transition:transform .35s ease}
 .install-banner.show{transform:translateY(0)}
@@ -282,6 +352,22 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--paper);color:var(
 .rev-complete .big-score{font-size:2.5rem;font-weight:800;color:var(--green);margin:8px 0}
 
 
+
+/* ── ANSWER REVEAL PANEL ── */
+.ans-reveal{border-radius:var(--rsm);overflow:hidden;margin-bottom:8px;border:1px solid var(--border)}
+.ans-reveal-row{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;font-size:.82rem}
+.ans-reveal-row:first-child{border-bottom:1px solid var(--border)}
+.ans-reveal-lbl{color:var(--muted);font-weight:600;font-size:.72rem}
+.ans-reveal-val{font-size:1.1rem;font-weight:800;display:flex;align-items:center;gap:6px}
+.ans-reveal-row.your-ans{background:#fff}
+.ans-reveal-row.your-ans.correct{background:var(--green-light)}
+.ans-reveal-row.your-ans.wrong{background:var(--red-light)}
+.ans-reveal-row.your-ans.skipped{background:var(--amber-light)}
+.ans-reveal-row.correct-ans-row{background:var(--green-light)}
+.ans-correct-badge{display:inline-flex;align-items:center;gap:4px;font-size:.68rem;font-weight:700;padding:2px 7px;border-radius:999px;margin-left:4px}
+.ans-correct-badge.ok{background:var(--green);color:#fff}
+.ans-correct-badge.fail{background:var(--red);color:#fff}
+.ans-correct-badge.skip{background:var(--amber);color:#fff}
 /* ── CUTOFF COMPARATOR ── */
 .cutoff-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:14px}
 .cutoff-title{font-size:.85rem;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:7px}
@@ -318,8 +404,260 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--paper);color:var(
 .subj-pbar{height:6px;background:var(--border);border-radius:999px;overflow:hidden;margin-top:3px;width:100px}
 .subj-pfill{height:100%;border-radius:999px}
 .subj-badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:.65rem;font-weight:800}
-/* ── Responsive additions ── */
-@media(max-width:700px){.timer-bar{flex-direction:column;gap:10px}.timer-display{font-size:1.5rem}}
+
+/* ── ANSWER COMPARISON ── */
+.ans-compare{display:flex;align-items:center;gap:8px;background:var(--paper);border-radius:var(--rsm);padding:10px 12px;margin-bottom:8px;border:1.5px solid var(--border)}
+.ans-compare.state-correct{background:var(--green-light);border-color:var(--green)}
+.ans-compare.state-wrong{background:var(--red-light);border-color:var(--red)}
+.ans-compare.state-skip{background:var(--amber-light);border-color:var(--amber)}
+.ans-box{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1}
+.ans-box-lbl{font-size:.62rem;font-weight:700;color:var(--muted);letter-spacing:.3px}
+.ans-box-val{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:800;border:2.5px solid var(--border);background:#fff;color:var(--muted)}
+.ans-box-val.your-correct{border-color:var(--green);background:var(--green-light);color:var(--green)}
+.ans-box-val.your-wrong{border-color:var(--red);background:var(--red);color:#fff}
+.ans-box-val.your-skip{border-color:var(--amber);background:var(--amber-light);color:var(--amber)}
+.ans-box-val.key-val{border-color:var(--green);background:var(--green);color:#fff}
+.ans-arrow{font-size:1.1rem;color:var(--muted);flex-shrink:0}
+.ans-verdict{font-size:.72rem;font-weight:800;text-align:center;padding:3px 8px;border-radius:999px;flex-shrink:0}
+.ans-verdict.v-correct{background:var(--green-light);color:var(--green)}
+.ans-verdict.v-wrong{background:var(--red-light);color:var(--red)}
+.ans-verdict.v-skip{background:var(--amber-light);color:var(--amber)}
+
+/* ── Review list — enhanced ── */
+.review-item{display:flex;align-items:flex-start;gap:10px;padding:11px 14px;border-bottom:1px solid var(--border);font-size:.82rem}
+.review-item:last-child{border-bottom:none}
+.review-item.correct{background:#f0fdf4}.review-item.wrong{background:#fef2f2}.review-item.skipped{background:#fffbeb}
+.review-ans-row{display:flex;align-items:center;gap:6px;margin-top:5px;flex-wrap:wrap}
+.review-ans-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:800}
+.chip-your-correct{background:var(--green-light);color:var(--green);border:1.5px solid var(--green)}
+.chip-your-wrong{background:var(--red);color:#fff}
+.chip-your-skip{background:var(--amber-light);color:var(--amber);border:1.5px solid var(--amber)}
+.chip-correct-key{background:var(--green);color:#fff}
+.chip-arrow{color:var(--muted);font-size:.8rem}
+
+/* ══ TRACKER PAGE ══ */
+.countdown-strip{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.cd-card{border-radius:var(--r);padding:16px 18px;color:#fff;display:flex;align-items:center;gap:14px}
+.cd-card.exam{background:linear-gradient(135deg,#B91C1C,#991B1B)}
+.cd-card.mba{background:linear-gradient(135deg,#0D1B3E,#1a2f5e)}
+.cd-days{font-size:2.4rem;font-weight:800;line-height:1}
+.cd-lbl{font-size:.72rem;opacity:.7;margin-top:3px;font-weight:600}
+.cd-icon{font-size:1.8rem;flex-shrink:0}
+.cd-card.done{background:linear-gradient(135deg,var(--green),#166534)}
+
+.tracker-overall{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px 18px;margin-bottom:16px;display:flex;align-items:center;gap:18px}
+.overall-ring{position:relative;width:72px;height:72px;flex-shrink:0}
+.overall-ring svg{transform:rotate(-90deg)}
+.overall-ring-txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.overall-ring-pct{font-size:1rem;font-weight:800;line-height:1}
+.overall-ring-lbl{font-size:.55rem;color:var(--muted);font-weight:700;margin-top:1px}
+.overall-stats{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ov-stat{text-align:center;background:var(--paper);border-radius:var(--rsm);padding:8px 6px}
+.ov-stat-val{font-size:1.1rem;font-weight:800}
+.ov-stat-lbl{font-size:.62rem;color:var(--muted);font-weight:600;margin-top:2px}
+
+.tracker-tabs-wrap{display:flex;gap:0;border-bottom:2px solid var(--border);margin-bottom:16px}
+.tr-tab{flex:1;padding:10px;border:none;background:none;font-size:.82rem;font-weight:700;cursor:pointer;font-family:inherit;color:var(--muted);border-bottom:2.5px solid transparent;margin-bottom:-2px;transition:all .15s}
+.tr-tab.active{color:var(--ink);border-bottom-color:var(--gold)}
+
+.subject-block{background:var(--card);border:1px solid var(--border);border-radius:var(--r);margin-bottom:12px;overflow:hidden}
+.subject-hd{padding:13px 16px;display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+.subject-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;color:#fff}
+.subject-name{font-size:.88rem;font-weight:700;flex:1}
+.subject-prog{font-size:.72rem;color:var(--muted);font-weight:600;margin-right:6px}
+.subject-arrow{font-size:.75rem;color:var(--muted);transition:transform .2s}
+.subject-arrow.open{transform:rotate(180deg)}
+.subject-pbar-wrap{padding:0 16px 10px}
+.subject-pbar{height:5px;background:var(--border);border-radius:999px;overflow:hidden}
+.subject-pfill{height:100%;border-radius:999px;transition:width .4s}
+.subject-topics{border-top:1px solid var(--border)}
+.topic-row{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid var(--border);transition:background .1s}
+.topic-row:last-child{border-bottom:none}
+.topic-row:hover{background:var(--paper)}
+.topic-row.completed{background:#f0fdf4}
+.topic-row.completed:hover{background:#dcfce7}
+.topic-check{width:22px;height:22px;border-radius:6px;border:2px solid var(--border);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s;font-size:.75rem}
+.topic-check.checked{background:var(--green);border-color:var(--green);color:#fff}
+.topic-name{flex:1;font-size:.78rem;font-weight:500;line-height:1.4}
+.topic-name.done-txt{color:var(--green);font-weight:600}
+.topic-meta{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.topic-date{font-size:.65rem;color:var(--muted)}
+.rev-dots{display:flex;gap:3px}
+.rev-dot{width:8px;height:8px;border-radius:50%;background:var(--border)}
+.rev-dot.filled{background:var(--gold)}
+.topic-rev-btn{background:none;border:1.5px solid var(--border);border-radius:5px;padding:3px 8px;font-size:.68rem;cursor:pointer;font-weight:700;font-family:inherit;color:var(--muted);transition:all .12s;white-space:nowrap}
+.topic-rev-btn:hover{border-color:var(--gold);color:#92400E;background:var(--gold-light)}
+
+.rev-list-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:10px}
+.rev-list-hd{padding:11px 14px;background:var(--paper);border-bottom:1px solid var(--border);font-size:.8rem;font-weight:700;display:flex;align-items:center;justify-content:space-between}
+.rev-topic-row{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--border)}
+.rev-topic-row:last-child{border-bottom:none}
+.rev-urgency{width:6px;height:36px;border-radius:3px;flex-shrink:0}
+.urgency-high{background:var(--red)}
+.urgency-med{background:var(--amber)}
+.urgency-low{background:var(--green)}
+.rev-topic-name{flex:1;font-size:.78rem;font-weight:600;line-height:1.35}
+.rev-topic-sub{font-size:.65rem;color:var(--muted);margin-top:1px}
+.rev-count-badge{font-size:.68rem;font-weight:800;padding:3px 9px;border-radius:999px;flex-shrink:0}
+.rev-days-ago{font-size:.65rem;color:var(--muted);text-align:right;min-width:55px}
+.rev-action-btn{background:var(--gold-light);border:1.5px solid var(--gold);border-radius:5px;padding:5px 10px;font-size:.72rem;cursor:pointer;font-weight:700;font-family:inherit;color:#92400E;flex-shrink:0;white-space:nowrap}
+.rev-action-btn:hover{background:var(--gold);color:#fff}
+.rev-action-btn:disabled{opacity:.4;cursor:not-allowed}
+
+.empty-tracker{text-align:center;padding:40px 20px;color:var(--muted)}
+.empty-tracker .ei{font-size:2.5rem;margin-bottom:10px}
+
+@media(max-width:600px){
+  .countdown-strip{grid-template-columns:1fr 1fr}
+  .cd-days{font-size:1.8rem}
+  .overall-stats{grid-template-columns:repeat(3,1fr)}
+  .tracker-overall{flex-direction:column;text-align:center}
+}
+@media(max-width:380px){
+  .countdown-strip{grid-template-columns:1fr}
+}
+/* ══════════════════════════════════
+   RESPONSIVE — Portrait & Landscape
+   ══════════════════════════════════ */
+
+/* ── Tablet portrait ── */
+@media(max-width:900px){
+  .sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}
+  .main{margin-left:0}.hamburger{display:block}
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .test-split{grid-template-columns:1fr;gap:10px}
+  .answer-col{max-height:none}
+  .qgrid{grid-template-columns:repeat(8,1fr)}
+  .content{padding:12px 14px}.topbar{padding:11px 14px}
+  .result-hero{flex-direction:column;text-align:center}.result-stats{justify-content:center}
+  .pdf-viewer{min-height:55vh}
+  .radar-grid{grid-template-columns:1fr}
+  .backup-stats{grid-template-columns:repeat(2,1fr)}
+}
+
+/* ── Mobile portrait ── */
+@media(max-width:600px){
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .tests-grid{grid-template-columns:1fr}
+  .grid2{grid-template-columns:1fr}
+  .omr-options{gap:5px}
+  .timer-bar{flex-direction:column;gap:10px}
+  .timer-display{font-size:1.5rem}
+  .result-hero{padding:16px 14px;gap:14px}
+  .score-ring{width:76px;height:76px}
+  .score-pct{font-size:1.3rem}
+  .cutoff-label{min-width:72px;font-size:.68rem}
+  .cutoff-gap{min-width:52px;font-size:.68rem}
+  #dashGrid{grid-template-columns:1fr !important}
+  .topbar{padding:9px 12px}
+  .page-title{font-size:.92rem}
+  .content{padding:10px 12px}
+  .brand-name{font-size:.92rem}
+}
+
+/* ── Mobile landscape (phone rotated) ── */
+@media(max-width:900px) and (orientation:landscape){
+  /* Topbar — compact */
+  .topbar{padding:7px 14px}
+  .page-title{font-size:.88rem}
+  .page-sub{display:none}
+
+  /* Content — tighter padding */
+  .content{padding:8px 12px}
+
+  /* Stats row — 4 columns in landscape */
+  .stats-row{grid-template-columns:repeat(4,1fr);gap:8px}
+  .stat-card{padding:10px 10px}
+  .stat-icon{font-size:1rem;margin-bottom:4px}
+  .stat-val{font-size:1.2rem}
+  .stat-lbl{font-size:.62rem}
+
+  /* Test split — side by side in landscape */
+  .test-split{
+    grid-template-columns:1fr 280px;
+    height:calc(100vh - 110px);
+    gap:8px
+  }
+
+  /* PDF viewer height adapts to landscape */
+  .pdf-viewer{min-height:0;height:calc(100vh - 130px) !important}
+  #tc-paper .pdf-viewer{height:calc(100vh - 115px) !important}
+
+  /* Answer column scrollable */
+  .answer-col{
+    max-height:calc(100vh - 120px);
+    overflow-y:auto
+  }
+
+  /* Q grid smaller in landscape */
+  .qgrid{
+    grid-template-columns:repeat(10,1fr);
+    max-height:120px
+  }
+  .qb{font-size:.6rem}
+
+  /* OMR options smaller */
+  .omr-qnum{font-size:1.1rem;margin-bottom:8px}
+  .omr-opt{max-width:42px;font-size:.85rem}
+  .omr-options{gap:5px}
+  .omr-card{padding:10px}
+
+  /* Timer compact in landscape */
+  .timer-bar{padding:9px 12px;gap:10px;flex-direction:row;flex-wrap:nowrap}
+  .timer-display{font-size:1.3rem}
+  .timer-mid{min-width:140px}
+  .dur-row{gap:4px}
+  .dur-btn{padding:3px 8px;font-size:.67rem}
+
+  /* Result hero landscape */
+  .result-hero{flex-direction:row;text-align:left;padding:14px 18px;gap:16px}
+  .result-stats{justify-content:flex-start}
+
+  /* Sidebar in landscape — wider overlay */
+  .sidebar{width:220px}
+
+  /* Dashboard grid */
+  #dashGrid{grid-template-columns:2fr 1fr !important}
+
+  /* Tabs scrollable */
+  .tabs{flex-wrap:nowrap;overflow-x:auto}
+  .tab{padding:7px 12px;font-size:.75rem}
+
+  /* Reduce tip padding */
+  .tip{padding:9px 12px}
+  .tip h4{font-size:.8rem}
+  .tip p{font-size:.72rem}
+
+  /* Backup page */
+  .backup-stats{grid-template-columns:repeat(4,1fr)}
+  .backup-hero{padding:14px 16px}
+}
+
+/* ── Very small phones (iPhone SE etc.) ── */
+@media(max-width:375px){
+  .omr-opt{max-width:38px;font-size:.8rem}
+  .stat-val{font-size:1.3rem}
+  .brand-name{font-size:.85rem}
+}
+
+/* ── Safe area for notch/rounded corners (iPhone X+) ── */
+@supports(padding:max(0px)){
+  .topbar{
+    padding-left:max(14px,env(safe-area-inset-left));
+    padding-right:max(14px,env(safe-area-inset-right))
+  }
+  .content{
+    padding-left:max(12px,env(safe-area-inset-left));
+    padding-right:max(12px,env(safe-area-inset-right));
+    padding-bottom:max(12px,env(safe-area-inset-bottom))
+  }
+  .sidebar{
+    padding-left:env(safe-area-inset-left)
+  }
+  .install-banner{
+    padding-bottom:max(14px,env(safe-area-inset-bottom))
+  }
+}
 /* Responsive */
 @media(max-width:900px){
   .sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}
@@ -337,6 +675,88 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--paper);color:var(
   .tests-grid{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}
   .omr-options{gap:5px}
 }
+
+/* ════════════════════════════════
+   LANDSCAPE MOBILE FIXES
+   ════════════════════════════════ */
+
+/* Landscape on phone (rotated) */
+@media (max-height: 500px) and (orientation: landscape) {
+  .sidebar { width: 200px; }
+  .main { margin-left: 0; }
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .hamburger { display: block; }
+  .topbar { padding: 8px 14px; }
+  .content { padding: 10px 14px; }
+  .page-title { font-size: .9rem; }
+  .page-sub { display: none; }
+  .stats-row { grid-template-columns: repeat(4,1fr); gap: 8px; margin-bottom: 12px; }
+  .stat-card { padding: 10px 10px; }
+  .stat-val { font-size: 1.2rem; }
+  .stat-icon { font-size: 1rem; margin-bottom: 3px; }
+  .tip { padding: 9px 12px; margin-bottom: 10px; }
+  .tip p { font-size: .72rem; }
+  .result-hero { padding: 14px; gap: 14px; flex-direction: row; text-align: left; }
+  .result-stats { justify-content: flex-start; }
+  .score-ring { width: 72px; height: 72px; }
+  .score-pct { font-size: 1.2rem; }
+  /* Timer bar compact in landscape */
+  .timer-bar { padding: 8px 12px; gap: 10px; }
+  .timer-display { font-size: 1.3rem; }
+  /* OMR compact */
+  .omr-card { padding: 10px; }
+  .omr-qnum { font-size: 1.1rem; margin-bottom: 8px; }
+  .omr-opt { max-width: 42px; font-size: .85rem; }
+  /* Q grid compact */
+  .qgrid { max-height: 130px; }
+  .qb { font-size: .6rem; }
+  /* PDF viewer shorter */
+  .pdf-card { height: 65vh; }
+  #pv-paper { height: 65vh !important; }
+  #pv-mark { height: 60vh !important; }
+}
+
+/* Tablet landscape (iPad etc) */
+@media (min-width: 900px) and (orientation: landscape) {
+  .sidebar { transform: none !important; }
+  .main { margin-left: 240px; }
+  .hamburger { display: none !important; }
+}
+
+/* Safe area for iPhone notch in landscape */
+@supports (padding: env(safe-area-inset-left)) {
+  .topbar { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+  .content { padding-left: max(14px, env(safe-area-inset-left)); padding-right: max(14px, env(safe-area-inset-right)); }
+  .sidebar { padding-bottom: env(safe-area-inset-bottom); }
+}
+
+/* Test split — landscape phone: stack differently */
+@media (max-height: 500px) and (orientation: landscape) {
+  .test-split {
+    grid-template-columns: 1fr 280px;
+    gap: 8px;
+  }
+  .answer-col {
+    max-height: calc(100vh - 130px);
+    overflow-y: auto;
+  }
+}
+
+/* Dashboard grid — landscape phone */
+@media (max-height: 500px) and (orientation: landscape) {
+  #dashGrid {
+    grid-template-columns: 1fr !important;
+  }
+  .chart-box { height: 160px; }
+  .radar-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* Progress page — landscape phone */
+@media (max-height: 500px) and (orientation: landscape) {
+  .backup-stats { grid-template-columns: repeat(4,1fr); }
+}
+
 </style>
 
   <!-- PWA -->
@@ -379,8 +799,10 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--paper);color:var(
       <button class="nav-item" id="nav-tests" onclick="go('tests')"><span class="nav-icon">📝</span>My Tests</button>
       <button class="nav-item" id="nav-add" onclick="go('add')"><span class="nav-icon">➕</span>Add New Test</button>
       <button class="nav-item" id="nav-prog" onclick="go('prog')"><span class="nav-icon">📈</span>Progress</button>
+      <button class="nav-item" id="nav-tracker" onclick="go('tracker')"><span class="nav-icon">📋</span>Syllabus Tracker</button>
+      <button class="nav-item" id="nav-backup" onclick="go('backup')"><span class="nav-icon">💾</span>Backup & Restore</button>
     </div>
-    <div class="sidebar-foot">TNPSC Mentor v4.0 · Data stays on your device 🔒</div>
+    <div class="sidebar-foot">TNPSC Mentor v5.3 · Data stays on your device 🔒</div>
   </nav>
 
   <div class="main">
@@ -389,7 +811,7 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--paper);color:var(
         <button class="hamburger" onclick="toggleSidebar()">☰</button>
         <div><div class="page-title" id="pgTitle">Dashboard</div><div class="page-sub" id="pgSub">Track your TNPSC preparation</div></div>
       </div>
-      <div id="topActions"></div>
+      <div style="position:relative"><div class="sync-topbar-dot" id="syncTopDot"></div></div><div id="topActions"></div>
     </div>
 
     <!-- ═══ DASHBOARD ═══ -->
@@ -404,7 +826,7 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--paper);color:var(
         <div class="stat-card s3"><div class="stat-icon">🎯</div><div class="stat-val" id="sAvg">—</div><div class="stat-lbl">Avg Score</div></div>
         <div class="stat-card s4"><div class="stat-icon">🏆</div><div class="stat-val" id="sBest">—</div><div class="stat-lbl">Best Score</div></div>
       </div>
-      <div style="display:grid;grid-template-columns:2fr 1fr;gap:14px" id="dashGrid">
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:14px;min-width:0" id="dashGrid">
         <div class="card">
           <div class="card-hd"><h3>📈 Score Progress</h3></div>
           <div class="card-bd">
@@ -481,7 +903,7 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--paper);color:var(
           <span class="text-sm text-muted" id="paperInfo">Loading PDF…</span>
           <span id="paperBadge" class="badge b-pending">Not Started</span>
         </div>
-        <div class="pdf-viewer" id="pv-paper" style="height:calc(100vh - 200px)">
+        <div class="pdf-viewer" id="pv-paper" style="min-height:300px;height:calc(100vh - 200px);max-height:80vh">
           <div class="pdf-toolbar">
             <button onclick="pdfPrevPage('paper')" id="pp-prev">◀ Prev</button>
             <span class="pdf-page-info" id="pp-info">— / —</span>
@@ -521,13 +943,13 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--paper);color:var(
             </div>
           </div>
         </div>
-        <div class="test-split">
+        <div class="test-split" id="testSplit">
           <!-- PDF left -->
           <div>
             <div class="flex fai fjb mb2">
               <span class="text-sm text-muted" id="markInfo">Read and mark →</span>
             </div>
-            <div class="pdf-viewer" id="pv-mark" style="height:calc(100vh - 210px)">
+            <div class="pdf-viewer" id="pv-mark" style="min-height:280px;height:calc(100vh - 210px);max-height:80vh">
               <div class="pdf-toolbar">
                 <button onclick="pdfPrevPage('mark')" id="mp-prev">◀ Prev</button>
                 <span class="pdf-page-info" id="mp-info">— / —</span>
@@ -555,6 +977,30 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--paper);color:var(
                 <button class="omr-opt" onclick="mark('C')">C</button>
                 <button class="omr-opt" onclick="mark('D')">D</button>
                 <button class="omr-opt" onclick="mark('E')">E</button>
+              </div>
+              <!-- Answer Reveal — shows after grading -->
+              <div class="ans-reveal" id="ansReveal" style="display:none">
+                <div class="ans-reveal-row your-ans" id="yourAnsRow">
+                  <span class="ans-reveal-lbl">YOUR ANSWER</span>
+                  <span class="ans-reveal-val"><span id="yourAnsVal">—</span><span class="ans-correct-badge" id="yourAnsBadge"></span></span>
+                </div>
+                <div class="ans-reveal-row correct-ans-row">
+                  <span class="ans-reveal-lbl">✅ CORRECT ANSWER</span>
+                  <span class="ans-reveal-val" id="correctAnsVal" style="color:var(--green)">—</span>
+                </div>
+              </div>
+              <!-- Answer comparison — shown after grading -->
+              <div class="ans-compare" id="ansCompare" style="display:none">
+                <div class="ans-box">
+                  <div class="ans-box-lbl">YOUR ANSWER</div>
+                  <div class="ans-box-val" id="ansYourVal">—</div>
+                </div>
+                <div class="ans-arrow">→</div>
+                <div class="ans-box">
+                  <div class="ans-box-lbl">CORRECT ANSWER</div>
+                  <div class="ans-box-val key-val" id="ansKeyVal">—</div>
+                </div>
+                <div class="ans-verdict" id="ansVerdict"></div>
               </div>
               <button class="bm-btn" id="bmBtn" onclick="toggleBm()">☆ Bookmark this question</button>
               <div class="note-wrap">
@@ -742,7 +1188,7 @@ const DB = {
       req.onerror = () => rej(req.error);
     });
   },
-  async put(d){return new Promise((res,rej)=>{const tx=DB.db.transaction('tests','readwrite');const r=tx.objectStore('tests').put(d);r.onsuccess=()=>res();r.onerror=()=>rej(r.error);})},
+  async put(d){return new Promise((res,rej)=>{const tx=DB.db.transaction('tests','readwrite');const r=tx.objectStore('tests').put(d);r.onsuccess=()=>{schedulePush();res();};r.onerror=()=>rej(r.error);})},
   async get(id){return new Promise((res,rej)=>{const tx=DB.db.transaction('tests','readonly');const r=tx.objectStore('tests').get(id);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);})},
   async all(){return new Promise((res,rej)=>{const tx=DB.db.transaction('tests','readonly');const r=tx.objectStore('tests').getAll();r.onsuccess=()=>res(r.result||[]);r.onerror=()=>rej(r.error);})},
   async del(id){return new Promise((res,rej)=>{const tx=DB.db.transaction('tests','readwrite');const r=tx.objectStore('tests').delete(id);r.onsuccess=()=>res();r.onerror=()=>rej(r.error);})}
@@ -864,7 +1310,7 @@ function go(page, id=null){
   if(pg) pg.classList.add('active');
   const nav=document.getElementById('nav-'+page);
   if(nav) nav.classList.add('active');
-  const titles={dash:['Dashboard','Your TNPSC prep at a glance'],tests:['My Tests','All uploaded papers'],add:['Add New Test','Upload a question paper PDF'],tv:['Test View',''],prog:['Progress Report','Performance over time']};
+  const titles={dash:['Dashboard','Your TNPSC prep at a glance'],tests:['My Tests','All uploaded papers'],add:['Add New Test','Upload a question paper PDF'],tv:['Test View',''],prog:['Progress Report','Performance over time'],backup:['Backup & Restore','Keep your data safe'],tracker:['Syllabus & Revision Tracker','Your 60-day battle plan — July 7 to Sept 6']};
   const[t,s]=titles[page]||['',''];
   document.getElementById('pgTitle').textContent=t;
   document.getElementById('pgSub').textContent=s;
@@ -874,6 +1320,8 @@ function go(page, id=null){
   if(page==='tests') renderTests();
   if(page==='add') resetAddForm();
   if(page==='prog') renderProg();
+  if(page==='backup') renderBackupPage();
+  if(page==='tracker') renderTracker();
   if(page==='tv'&&id) openTest(id);
 }
 
@@ -1027,6 +1475,44 @@ function updateOMR(){
       else if(userAns&&opt===userAns&&userAns!==correct) b.classList.add('wrong-ans');
     } else { if(opt===userAns) b.classList.add('filled'); }
   });
+
+  // ── Answer reveal panel ──
+  const revPanel  = document.getElementById('ansReveal');
+  const yourRow   = document.getElementById('yourAnsRow');
+  const yourVal   = document.getElementById('yourAnsVal');
+  const yourBadge = document.getElementById('yourAnsBadge');
+  const corrVal   = document.getElementById('correctAnsVal');
+
+  if (!revPanel) return;
+
+  if (t.status === 'graded' && t.correctAnswers) {
+    revPanel.style.display = 'block';
+    const correct = t.correctAnswers[S.q] || '?';
+    const isCorrect = userAns && userAns === correct;
+    const isSkip    = !userAns;
+    const isWrong   = userAns && !isCorrect;
+
+    // Your answer row
+    yourVal.textContent = userAns || '—';
+    yourRow.className = 'ans-reveal-row your-ans ' + (isCorrect?'correct':isSkip?'skipped':'wrong');
+    yourVal.style.color = isCorrect?'var(--green)':isSkip?'var(--amber)':'var(--red)';
+
+    if (isCorrect) {
+      yourBadge.textContent = '✅ Correct';
+      yourBadge.className = 'ans-correct-badge ok';
+    } else if (isSkip) {
+      yourBadge.textContent = '⬜ Skipped';
+      yourBadge.className = 'ans-correct-badge skip';
+    } else {
+      yourBadge.textContent = '❌ Wrong';
+      yourBadge.className = 'ans-correct-badge fail';
+    }
+
+    // Correct answer row
+    corrVal.textContent = correct;
+  } else {
+    revPanel.style.display = 'none';
+  }
 }
 
 async function mark(opt){
@@ -1233,11 +1719,33 @@ function renderReview(filter){
     if(filter==='bookmarked'&&!isBm) continue;
     const type=isCorrect?'correct':isSkip?'skipped':'wrong';
     const note=(t.notes||{})[i]||'';
-    const el=document.createElement('div'); el.className='review-item '+type;
-    el.innerHTML=`<div class="rnum">${i}</div><div style="flex:1">
-      <div><span style="color:var(--muted);font-size:.72rem">Your answer: </span><b>${u||'—'}</b>${isBm?' <span style="color:var(--gold);font-size:.75rem">⭐</span>':''}</div>
+
+    // User answer bubble
+    const uBubbleCls=isCorrect?'user-correct':isSkip?'user-skip':'user-wrong';
+    const uLabel=isSkip?'—':u;
+
+    // Build answer comparison HTML
+    const ansCompare=`
+      <div class="ans-compare">
+        <div>
+          <div class="ans-bubble ${uBubbleCls}">${uLabel}</div>
+          <div class="ans-label">You</div>
+        </div>
+        ${!isCorrect?`<div class="ans-arrow">→</div>
+        <div>
+          <div class="ans-bubble key-ans">${correct}</div>
+          <div class="ans-label">Correct</div>
+        </div>`:''}
+        <div style="margin-left:4px;font-size:1.1rem;line-height:30px">${isCorrect?'✅':isSkip?'⬜':'❌'}</div>
+        ${isBm?'<div style="font-size:1rem;line-height:30px;margin-left:2px">⭐</div>':''}
+      </div>
       ${note?`<div class="note-in-review">📝 ${note}</div>`:''}
-    </div><div style="font-weight:700;color:${isCorrect?'var(--green)':isSkip?'var(--amber)':'var(--red)'}">${isCorrect?'✅':isSkip?'⬜':'❌'} Key: <b>${correct}</b></div>`;
+    `;
+
+    const el=document.createElement('div');
+    el.className='review-item '+type;
+    el.style.cssText='display:flex;align-items:flex-start;gap:10px;padding:10px 14px';
+    el.innerHTML=`<div class="rnum">${i}</div><div style="flex:1">${ansCompare}</div>`;
     c.appendChild(el);
   }
   if(c.children.length===0) c.innerHTML=`<div style="padding:18px;text-align:center;color:var(--muted);font-size:.8rem">No ${filter} answers to show.</div>`;
@@ -1809,6 +2317,763 @@ function renderSubjectRadar(graded){
   }).join('');
 }
 
+
+
+// ════════════════════════════════════════
+//  CLOUD SYNC (GitHub Gist)
+// ════════════════════════════════════════
+const SYNC = {
+  token: localStorage.getItem('gh_token') || null,
+  gistId: localStorage.getItem('gh_gist_id') || null,
+  user: localStorage.getItem('gh_user') || null,
+  lastSync: localStorage.getItem('gh_last_sync') || null,
+  busy: false,
+  timer: null
+};
+
+function syncHeaders() {
+  return { 'Authorization': `token ${SYNC.token}`, 'Content-Type': 'application/json' };
+}
+
+function setSyncStatus(state, msg) {
+  const bar=document.getElementById('syncStatusBar');
+  const dot=document.getElementById('syncDot');
+  const txt=document.getElementById('syncStatusTxt');
+  const topDot=document.getElementById('syncTopDot');
+  if(!bar) return;
+  bar.className='sync-status-bar '+state;
+  dot.className='sync-dot '+state;
+  txt.textContent=msg;
+  if(topDot){ topDot.className='sync-topbar-dot show '+state; }
+}
+
+function toggleTokenVis() {
+  const inp=document.getElementById('ghTokenInput');
+  if(inp) inp.type=inp.type==='password'?'text':'password';
+}
+
+async function connectSync() {
+  const token=document.getElementById('ghTokenInput')?.value?.trim();
+  if(!token||!token.startsWith('ghp_')&&!token.startsWith('github_pat_')) {
+    toast('Paste a valid GitHub token (starts with ghp_ or github_pat_)','err'); return;
+  }
+  const btn=document.getElementById('syncConnectBtn');
+  const status=document.getElementById('syncConnectStatus');
+  btn.disabled=true; btn.innerHTML='<div class="spin"></div> Connecting…';
+  status.textContent='Verifying token…';
+  try {
+    // Verify token
+    const userResp=await fetch('https://api.github.com/user',{headers:syncHeaders.call({token})});
+    if(!userResp.ok) throw new Error('Invalid token — please check and try again');
+    const user=await userResp.json();
+    SYNC.token=token; SYNC.user=user.login;
+    localStorage.setItem('gh_token',token);
+    localStorage.setItem('gh_user',user.login);
+    status.textContent='Token verified! Setting up your sync gist…';
+
+    // Find or create sync gist
+    const gistsResp=await fetch('https://api.github.com/gists?per_page=100',{headers:{Authorization:`token ${token}`}});
+    const gists=await gistsResp.json();
+    const existing=Array.isArray(gists)?gists.find(g=>g.description==='TNPSC Mentor Sync Data'):null;
+    if(existing) {
+      SYNC.gistId=existing.id;
+      status.textContent='Found existing sync data — pulling from cloud…';
+      await pullSync(false);
+    } else {
+      const cr=await fetch('https://api.github.com/gists',{
+        method:'POST', headers:{Authorization:`token ${token}`,'Content-Type':'application/json'},
+        body:JSON.stringify({description:'TNPSC Mentor Sync Data',public:false,files:{'tnpsc-data.json':{content:'{"tests":[]}'}}})
+      });
+      const gist=await cr.json();
+      SYNC.gistId=gist.id;
+    }
+    localStorage.setItem('gh_gist_id',SYNC.gistId);
+
+    // Push current data
+    await pushSync(false);
+    toast(`✅ Connected as @${user.login} — syncing automatically!`,'ok');
+    refreshSyncUI();
+  } catch(e) {
+    toast('Connection failed: '+e.message,'err');
+    status.textContent='❌ '+e.message;
+  } finally {
+    btn.disabled=false; btn.innerHTML='🔗 Connect & Start Syncing';
+  }
+}
+
+function refreshSyncUI() {
+  const connected=!!(SYNC.token&&SYNC.gistId);
+  const cu=document.getElementById('syncConnectedUI');
+  const su=document.getElementById('syncSetupUI');
+  if(cu) cu.style.display=connected?'block':'none';
+  if(su) su.style.display=connected?'none':'block';
+  if(connected) {
+    const uname=document.getElementById('syncUserName');
+    const ulsync=document.getElementById('syncLastSync');
+    const avatar=document.getElementById('syncAvatarLetter');
+    if(uname) uname.textContent='@'+SYNC.user;
+    if(ulsync) ulsync.textContent=SYNC.lastSync?'Last synced: '+new Date(SYNC.lastSync).toLocaleString('en-IN'):'Never synced yet';
+    if(avatar) avatar.textContent=(SYNC.user||'G')[0].toUpperCase();
+    setSyncStatus('ok','Syncing with GitHub as @'+SYNC.user);
+  } else {
+    setSyncStatus('off','Not connected — data stays on this device only');
+    const topDot=document.getElementById('syncTopDot');
+    if(topDot) topDot.className='sync-topbar-dot';
+  }
+}
+
+async function pushSync(showToast=true) {
+  if(!SYNC.token||!SYNC.gistId||SYNC.busy) return;
+  SYNC.busy=true;
+  setSyncStatus('ing','Syncing to cloud…');
+  try {
+    const tests=await DB.all();
+    const data={
+      _lastSync:new Date().toISOString(),
+      _device:navigator.userAgent.includes('Mobile')?'Phone':'Tablet',
+      tests:tests.map(t=>{ const c={...t}; delete c.pdfData; c.hasPDF=!!t.pdfData; return c; })
+    };
+    const resp=await fetch(`https://api.github.com/gists/${SYNC.gistId}`,{
+      method:'PATCH', headers:{Authorization:`token ${SYNC.token}`,'Content-Type':'application/json'},
+      body:JSON.stringify({files:{'tnpsc-data.json':{content:JSON.stringify(data)}}})
+    });
+    if(!resp.ok) throw new Error('Sync failed');
+    SYNC.lastSync=new Date().toISOString();
+    localStorage.setItem('gh_last_sync',SYNC.lastSync);
+    setSyncStatus('ok','Synced · '+new Date().toLocaleTimeString('en-IN'));
+    if(showToast) toast('☁️ Synced to cloud!','ok');
+    const ulsync=document.getElementById('syncLastSync');
+    if(ulsync) ulsync.textContent='Last synced: '+new Date().toLocaleString('en-IN');
+  } catch(e) {
+    setSyncStatus('err','Sync failed — will retry');
+    if(showToast) toast('Sync failed: '+e.message,'err');
+  } finally { SYNC.busy=false; }
+}
+
+async function pullSync(showToast=true) {
+  if(!SYNC.token||!SYNC.gistId) return;
+  setSyncStatus('ing','Pulling from cloud…');
+  try {
+    const resp=await fetch(`https://api.github.com/gists/${SYNC.gistId}`,{
+      headers:{Authorization:`token ${SYNC.token}`}
+    });
+    if(!resp.ok) throw new Error('Could not reach cloud');
+    const gist=await resp.json();
+    const content=gist.files['tnpsc-data.json']?.content;
+    if(!content) throw new Error('No data found in cloud');
+    const data=JSON.parse(content);
+    let count=0;
+    for(const test of data.tests){
+      const local=await DB.get(test.id);
+      // Keep local PDF if it exists
+      if(local?.pdfData) test.pdfData=local.pdfData;
+      else test.pdfData=null;
+      await DB.put(test); count++;
+    }
+    if(showToast) toast(`⬇️ Pulled ${count} tests from cloud!`,'ok');
+    setSyncStatus('ok','Synced with cloud');
+    renderDash();
+  } catch(e) {
+    setSyncStatus('err','Pull failed: '+e.message);
+    if(showToast) toast('Pull failed: '+e.message,'err');
+  }
+}
+
+// Auto-push 3 seconds after any data change (debounced)
+function schedulePush() {
+  if(!SYNC.token||!SYNC.gistId) return;
+  clearTimeout(SYNC.timer);
+  SYNC.timer=setTimeout(()=>pushSync(false), 3000);
+}
+
+function disconnectSync() {
+  if(!confirm('Disconnect cloud sync? Your data stays on this device.')) return;
+  SYNC.token=null; SYNC.gistId=null; SYNC.user=null;
+  localStorage.removeItem('gh_token'); localStorage.removeItem('gh_gist_id');
+  localStorage.removeItem('gh_user'); localStorage.removeItem('gh_last_sync');
+  refreshSyncUI(); toast('Disconnected from cloud sync','info');
+}
+
+// Auto-pull on start if connected
+async function initSync() {
+  if(SYNC.token && SYNC.gistId) {
+    refreshSyncUI();
+    try { await pullSync(false); } catch(e) { /* silent fail */ }
+  }
+}
+
+// ════════════════════════════════════════
+//  SYLLABUS & REVISION TRACKER
+// ════════════════════════════════════════
+
+const EXAM_DATE = new Date('2025-09-06T07:00:00');
+const MBA_DATE  = new Date('2025-07-27T09:00:00');
+
+const SYLLABUS = [
+  {
+    id:'polity', subject:'Unit IV — Indian Polity', icon:'⚖️', color:'#0D1B3E',
+    questions:40, priority:'HIGH',
+    note:'40 questions — Highest scoring unit for you',
+    topics:[
+      {id:'po1', name:'Constitution — Preamble, Salient Features & Union/State/UT'},
+      {id:'po2', name:'Citizenship & Fundamental Rights (Articles 12–35)'},
+      {id:'po3', name:'DPSP (Articles 36–51) & Fundamental Duties (51A)'},
+      {id:'po4', name:'Union Executive — President, Vice President & Powers'},
+      {id:'po5', name:'Prime Minister & Council of Ministers'},
+      {id:'po6', name:'Union Legislature — Parliament, Lok Sabha & Rajya Sabha'},
+      {id:'po7', name:'State Executive — Governor & Chief Minister'},
+      {id:'po8', name:'State Legislature — Assembly & Council'},
+      {id:'po9', name:'Local Governments & Panchayati Raj'},
+      {id:'po10', name:'Federalism — Centre-State Relations'},
+      {id:'po11', name:'Elections & Election Commission of India'},
+      {id:'po12', name:'Judiciary — Supreme Court, High Courts & Rule of Law'},
+      {id:'po13', name:'Lokpal, Lok Ayukta, RTI & Anti-Corruption Measures'},
+      {id:'po14', name:'Women Empowerment, Consumer Protection & Human Rights'},
+      {id:'po15', name:'Political Parties & Political System in India'},
+    ]
+  },
+  {
+    id:'tnheritage', subject:'Unit VI — TN History, Culture & Socio-Political Movements', icon:'📜', color:'#BE185D',
+    questions:40, priority:'HIGH',
+    note:'40 questions — Tamil Heritage is your strength area',
+    topics:[
+      {id:'th1', name:'History of Tamil Society & Archaeological Discoveries'},
+      {id:'th2', name:'Sangam Literature — 8 Anthologies (Ettuthogai) & 10 Idylls (Patthupattu)'},
+      {id:'th3', name:'Five Great Epics (Aimperum Kappiyangal) & Post-Sangam Literature'},
+      {id:'th4', name:'Medieval & Contemporary Tamil Literature'},
+      {id:'th5', name:'Thirukkural — Significance as Secular Literature & Everyday Relevance'},
+      {id:'th6', name:'Thirukkural — Universal Values, Socio-Political Relevance & Philosophy'},
+      {id:'th7', name:"TN's Role in Freedom Struggle & Early Agitations Against British"},
+      {id:'th8', name:'Role of Women in Freedom Struggle'},
+      {id:'th9', name:'Justice Party & Growth of Rationalism in TN'},
+      {id:'th10', name:'Self-Respect Movement & Dravidian Movement — Principles & Growth'},
+      {id:'th11', name:'Contributions of Thanthai Periyar & Perarignar Anna'},
+    ]
+  },
+  {
+    id:'economy', subject:'Unit V — Indian Economy & TN Development Administration', icon:'📊', color:'#15803D',
+    questions:50, priority:'HIGH',
+    note:'50 questions — Largest unit, covers both Economics and TN Admin',
+    topics:[
+      {id:'ec1', name:'Nature of Indian Economy & Economic Systems'},
+      {id:'ec2', name:'Five Year Plans — Assessment, Planning Commission & NITI Aayog'},
+      {id:'ec3', name:'Sources of Revenue — Tax & Non-Tax Revenue'},
+      {id:'ec4', name:'Reserve Bank of India — Functions & Monetary Policy'},
+      {id:'ec5', name:'Fiscal Policy, Finance Commission & Centre-State Resource Sharing'},
+      {id:'ec6', name:'Goods and Services Tax (GST) & Taxation System'},
+      {id:'ec7', name:'Indian Economy Structure — Employment & Land Reforms'},
+      {id:'ec8', name:'Agriculture — Science & Technology Applications; Industrial Growth'},
+      {id:'ec9', name:'Rural Welfare Schemes — Social Problems: Population, Education, Health, Poverty'},
+      {id:'ec10', name:'Human Development Indicators — TN vs National & Other States'},
+      {id:'ec11', name:'Social Reform Movements & Socio-Economic Development of TN'},
+      {id:'ec12', name:'Reservation Policy, Social Justice & Social Harmony'},
+      {id:'ec13', name:'TN Political Parties, Welfare Schemes for Various Sections'},
+      {id:'ec14', name:'TN Economic Trends — Education & Health Systems in TN'},
+      {id:'ec15', name:'TN Geography Impact on Economic Growth & Achievements of TN'},
+      {id:'ec16', name:'e-Governance in TN, Public Awareness & Delivery Systems'},
+    ]
+  },
+  {
+    id:'history', subject:'Unit III — History, Culture of India & National Movement', icon:'🏺', color:'#B45309',
+    questions:25, priority:'HIGH',
+    note:'25 questions — Strong overlap with TN History topics',
+    topics:[
+      {id:'hi1', name:'Indus Valley Civilization — Society, Economy & Significance'},
+      {id:'hi2', name:'Guptas, Delhi Sultans, Mughals & Marathas'},
+      {id:'hi3', name:'Vijayanagaram & Bahmani Kingdoms; South Indian History'},
+      {id:'hi4', name:'National Renaissance & Early Uprisings Against British Rule'},
+      {id:'hi5', name:'Indian National Congress — Formation & Growth'},
+      {id:'hi6', name:'Emergence of Leaders — Gandhi, Nehru, Ambedkar, Bharathiar, Periyar, Kamarajar, VOC & others'},
+      {id:'hi7', name:'Modes of Agitation — Satyagraha, Militant Movements, Communalism & Partition'},
+      {id:'hi8', name:'Indian Culture — Unity in Diversity, Secular State, Social Harmony'},
+      {id:'hi9', name:'Prominent Personalities in Arts, Science, Literature & Philosophy'},
+    ]
+  },
+  {
+    id:'science', subject:'Unit I — General Science', icon:'🔬', color:'#0891B2',
+    questions:10, priority:'MEDIUM',
+    note:'10 questions — Not your primary focus but worth scanning',
+    topics:[
+      {id:'sc1', name:'Scientific Temper, Power of Reasoning & Science as a Tool'},
+      {id:'sc2', name:'Mechanics — Properties of Matter, Force, Motion & Energy'},
+      {id:'sc3', name:'Electricity, Magnetism, Light, Sound, Heat, Nuclear Physics, Laser & Electronics'},
+      {id:'sc4', name:'Elements, Compounds, Acids, Bases, Salts, Petroleum, Fertilizers & Pesticides'},
+      {id:'sc5', name:'Life Science — Classification, Evolution, Genetics & Physiology'},
+      {id:'sc6', name:'Nutrition, Health, Hygiene, Human Diseases & Environment/Ecology'},
+    ]
+  },
+  {
+    id:'geography', subject:'Unit II — Geography of India', icon:'🗺️', color:'#0369A1',
+    questions:10, priority:'MEDIUM',
+    note:'10 questions — Scan only; focus on TN Geography within Unit V',
+    topics:[
+      {id:'ge1', name:'Location, Physical Features of India'},
+      {id:'ge2', name:'Monsoon, Rainfall, Weather, Climate & Water Resources'},
+      {id:'ge3', name:'Rivers of India, Soil, Minerals & Natural Resources'},
+      {id:'ge4', name:'Forest, Wildlife, Agricultural Patterns & Transport'},
+      {id:'ge5', name:'Social Geography — Population, Racial/Linguistic Groups & Major Tribes'},
+      {id:'ge6', name:'Natural Calamities, Disaster Management, Pollution, Climate Change & Green Energy'},
+    ]
+  },
+  {
+    id:'aptitude', subject:'Part B — Aptitude & Mental Ability', icon:'🧮', color:'#6D28D9',
+    questions:25, priority:'MEDIUM',
+    note:'25 questions — SSLC standard; practice daily in last 2 weeks',
+    topics:[
+      {id:'ap1', name:'Simplification, Percentage, HCF & LCM'},
+      {id:'ap2', name:'Ratio & Proportion, Simple Interest & Compound Interest'},
+      {id:'ap3', name:'Area, Volume, Time & Work'},
+      {id:'ap4', name:'Logical Reasoning, Puzzles & Dice'},
+      {id:'ap5', name:'Visual Reasoning, Alpha-Numeric Reasoning & Number Series'},
+    ]
+  },
+];
+
+// ── Storage ──
+function getTR() {
+  try { return JSON.parse(localStorage.getItem('tnpsc_tracker')||'{}'); }
+  catch(e){ return {}; }
+}
+function saveTR(data){ localStorage.setItem('tnpsc_tracker', JSON.stringify(data)); }
+
+// ── Helpers ──
+function daysAgo(dateStr){
+  if(!dateStr) return null;
+  const diff=Date.now()-new Date(dateStr).getTime();
+  return Math.floor(diff/86400000);
+}
+function todayStr(){ return new Date().toISOString().slice(0,10); }
+function daysUntil(date){
+  const diff=date.getTime()-Date.now();
+  return Math.max(0,Math.ceil(diff/86400000));
+}
+
+// ── Main render ──
+function renderTracker(){
+  renderCountdown();
+  renderOverall();
+  renderSyllabusTab();
+  renderRevisionQueue();
+}
+
+function switchTrackerTab(tab){
+  ['syllabus','revision'].forEach(t=>{
+    document.getElementById('trc-'+t).style.display=t===tab?'block':'none';
+    document.getElementById('trtab-'+t).classList.toggle('active',t===tab);
+  });
+  if(tab==='revision') renderRevisionQueue();
+}
+
+// ── Countdown ──
+function renderCountdown(){
+  const strip=document.getElementById('cdStrip'); if(!strip) return;
+  const dExam=daysUntil(EXAM_DATE);
+  const dMBA=daysUntil(MBA_DATE);
+  const mbaCard=dMBA<=0
+    ?`<div class="cd-card done"><div class="cd-icon">🎓</div><div><div class="cd-days">Done!</div><div class="cd-lbl">MBA Exam Complete</div></div></div>`
+    :`<div class="cd-card mba"><div class="cd-icon">📘</div><div><div class="cd-days">${dMBA}</div><div class="cd-lbl">Days to MBA Exam<br>(July 27)</div></div></div>`;
+  strip.innerHTML=`
+    <div class="cd-card exam"><div class="cd-icon">🎯</div><div><div class="cd-days">${dExam}</div><div class="cd-lbl">Days to Group 1 Exam<br>(September 6)</div></div></div>
+    ${mbaCard}`;
+}
+
+// ── Overall ring ──
+function renderOverall(){
+  const tr=getTR();
+  const allTopics=SYLLABUS.flatMap(s=>s.topics);
+  const total=allTopics.length;
+  const done=allTopics.filter(t=>tr[t.id]?.done).length;
+  const revised=allTopics.filter(t=>(tr[t.id]?.revisions||[]).length>0).length;
+  const pct=Math.round(done/total*100);
+
+  document.getElementById('overallPct').textContent=pct+'%';
+  document.getElementById('ovDone').textContent=done;
+  document.getElementById('ovLeft').textContent=total-done;
+  document.getElementById('ovRevised').textContent=revised;
+
+  // SVG arc
+  const circ=2*Math.PI*30; // 188.5
+  const arc=document.getElementById('overallArc');
+  if(arc) arc.style.strokeDashoffset=circ-(circ*pct/100);
+}
+
+// ── Syllabus tab ──
+function renderSyllabusTab(){
+  const tr=getTR();
+  const c=document.getElementById('syllabusContent'); if(!c) return;
+  c.innerHTML='';
+  SYLLABUS.forEach(subj=>{
+    const done=subj.topics.filter(t=>tr[t.id]?.done).length;
+    const pct=Math.round(done/subj.topics.length*100);
+    const block=document.createElement('div');
+    block.className='subject-block';
+    const priorityBadge=subj.priority==='HIGH'?'<span style="background:#FEE2E2;color:#B91C1C;font-size:.6rem;font-weight:800;padding:2px 7px;border-radius:999px;flex-shrink:0">HIGH</span>':'<span style="background:#FEF3C7;color:#92400E;font-size:.6rem;font-weight:800;padding:2px 7px;border-radius:999px;flex-shrink:0">MEDIUM</span>';
+    block.innerHTML=`
+      <div class="subject-hd" onclick="toggleSubject('${subj.id}')">
+        <div class="subject-icon" style="background:${subj.color}">${subj.icon}</div>
+        <div style="flex:1;min-width:0">
+          <div class="subject-name">${subj.subject}</div>
+          <div style="font-size:.65rem;color:rgba(255,255,255,.0);margin-top:1px">${subj.note||''}</div>
+        </div>
+        <span style="font-size:.72rem;font-weight:800;color:${subj.color};background:#fff;padding:2px 8px;border-radius:999px;flex-shrink:0;margin-right:4px">${subj.questions}Q</span>
+        ${priorityBadge}
+        <div class="subject-prog" style="margin-left:6px">${done}/${subj.topics.length}</div>
+        <div class="subject-arrow" id="sarr-${subj.id}">▼</div>
+      </div>
+      <div class="subject-pbar-wrap">
+        <div style="display:flex;justify-content:space-between;font-size:.65rem;color:var(--muted);margin-bottom:3px"><span>${subj.note||''}</span><span>${pct}% complete</span></div>
+        <div class="subject-pbar"><div class="subject-pfill" style="width:${pct}%;background:${subj.color}"></div></div>
+      </div>
+      <div class="subject-topics" id="stopics-${subj.id}" style="display:none">
+        ${subj.topics.map(t=>{
+          const td=tr[t.id]||{};
+          const isDone=td.done||false;
+          const revs=td.revisions||[];
+          const revCount=revs.length;
+          const dots=[0,1,2].map(i=>`<div class="rev-dot ${i<revCount?'filled':''}"></div>`).join('');
+          return `<div class="topic-row ${isDone?'completed':''}">
+            <div class="topic-check ${isDone?'checked':''}" onclick="toggleTopic('${t.id}','${subj.id}')">${isDone?'✓':''}</div>
+            <div class="topic-name ${isDone?'done-txt':''}">${t.name}</div>
+            <div class="topic-meta">
+              ${isDone?`<div class="rev-dots">${dots}</div>`:''}
+              ${isDone?`<div class="topic-date">${td.doneDate?td.doneDate.slice(5):''}</div>`:''}
+              ${isDone?`<button class="topic-rev-btn" onclick="addRevision(event,'${t.id}','${subj.id}')">+Rev</button>`:''}
+            </div>
+          </div>`;
+        }).join('')}
+      </div>`;
+    c.appendChild(block);
+    // Open subject blocks that have progress
+    if(done>0) openSubject(subj.id, block);
+  });
+}
+
+let _openSubjects=new Set();
+function toggleSubject(id){
+  const el=document.getElementById('stopics-'+id);
+  const arr=document.getElementById('sarr-'+id);
+  if(!el) return;
+  const isOpen=el.style.display!=='none';
+  el.style.display=isOpen?'none':'block';
+  if(arr) arr.classList.toggle('open',!isOpen);
+  if(!isOpen) _openSubjects.add(id); else _openSubjects.delete(id);
+}
+function openSubject(id, block){
+  const el=document.getElementById('stopics-'+id);
+  const arr=document.getElementById('sarr-'+id);
+  if(el) el.style.display='block';
+  if(arr) arr.classList.add('open');
+}
+
+function toggleTopic(tid, sid){
+  const tr=getTR();
+  if(!tr[tid]) tr[tid]={done:false,doneDate:null,revisions:[]};
+  tr[tid].done=!tr[tid].done;
+  tr[tid].doneDate=tr[tid].done?todayStr():null;
+  if(!tr[tid].done) tr[tid].revisions=[];
+  saveTR(tr);
+  renderOverall();
+  renderSyllabusTab();
+  // Re-open subjects that were open
+  _openSubjects.forEach(id=>{
+    const el=document.getElementById('stopics-'+id);
+    const arr=document.getElementById('sarr-'+id);
+    if(el) el.style.display='block';
+    if(arr) arr.classList.add('open');
+  });
+  toast(tr[tid].done?'✅ Topic marked complete!':'↩️ Marked incomplete','ok');
+}
+
+function addRevision(e, tid, sid){
+  e.stopPropagation();
+  const tr=getTR();
+  if(!tr[tid]) return;
+  const revs=tr[tid].revisions||[];
+  const today=todayStr();
+  if(revs[revs.length-1]===today){ toast('Already marked revised today!','info'); return; }
+  revs.push(today);
+  tr[tid].revisions=revs;
+  saveTR(tr);
+  renderOverall();
+  renderSyllabusTab();
+  _openSubjects.forEach(id=>{
+    const el=document.getElementById('stopics-'+id);
+    const arr=document.getElementById('sarr-'+id);
+    if(el) el.style.display='block';
+    if(arr) arr.classList.add('open');
+  });
+  toast(`🔁 Revision ${revs.length} recorded!`,'ok');
+}
+
+// ── Revision Queue ──
+function renderRevisionQueue(){
+  const tr=getTR();
+  const c=document.getElementById('revisionQueueContent'); if(!c) return;
+
+  // Gather all completed topics with revision info
+  const items=[];
+  SYLLABUS.forEach(subj=>{
+    subj.topics.forEach(t=>{
+      const td=tr[t.id];
+      if(!td?.done) return;
+      const revs=td.revisions||[];
+      const lastRev=revs.length>0?revs[revs.length-1]:null;
+      const daysSince=lastRev?daysAgo(lastRev):null;
+      const revCount=revs.length;
+      items.push({...t, subjectName:subj.subject, subjectColor:subj.color, subjectIcon:subj.icon, revCount, lastRev, daysSince, doneDate:td.doneDate});
+    });
+  });
+
+  if(!items.length){
+    c.innerHTML=`<div class="empty-tracker"><div class="ei">📚</div><p style="font-weight:700;margin-bottom:6px">No completed topics yet</p><p style="font-size:.78rem">Go to the Syllabus tab and tick off topics as you complete them!</p></div>`;
+    return;
+  }
+
+  // Sort: never revised first, then by days since last revision (most urgent first)
+  items.sort((a,b)=>{
+    if(a.revCount===0 && b.revCount>0) return -1;
+    if(b.revCount===0 && a.revCount>0) return 1;
+    if(a.daysSince===null) return -1;
+    if(b.daysSince===null) return 1;
+    return b.daysSince - a.daysSince;
+  });
+
+  // Group: Urgent (never revised / >7 days), Due (3-7 days), Good (<3 days)
+  const urgent=items.filter(i=>i.revCount===0||(i.daysSince!=null&&i.daysSince>=7));
+  const due=items.filter(i=>i.revCount>0&&i.daysSince!=null&&i.daysSince>=3&&i.daysSince<7);
+  const good=items.filter(i=>i.revCount>0&&i.daysSince!=null&&i.daysSince<3);
+
+  const today=todayStr();
+  function renderGroup(title, list, urgency){
+    if(!list.length) return '';
+    return `<div class="rev-list-card">
+      <div class="rev-list-hd"><span>${title}</span><span style="color:var(--muted);font-size:.7rem">${list.length} topic${list.length!==1?'s':''}</span></div>
+      ${list.map(it=>{
+        const alreadyToday=it.lastRev===today;
+        const revBadgeColor=it.revCount===0?'background:var(--red-light);color:var(--red)':it.revCount===1?'background:var(--amber-light);color:var(--amber)':'background:var(--green-light);color:var(--green)';
+        const daysLabel=it.daysSince===null?'Never revised':it.daysSince===0?'Revised today':it.daysSince===1?'1 day ago':it.daysSince+' days ago';
+        return `<div class="rev-topic-row">
+          <div class="rev-urgency ${urgency}"></div>
+          <div style="flex:1;min-width:0">
+            <div class="rev-topic-name">${it.name}</div>
+            <div class="rev-topic-sub">${it.subjectIcon} ${it.subjectName}</div>
+          </div>
+          <span class="rev-count-badge" style="${revBadgeColor}">${it.revCount}× revised</span>
+          <div class="rev-days-ago">${daysLabel}</div>
+          <button class="rev-action-btn" ${alreadyToday?'disabled':''} onclick="quickRevise('${it.id}','${it.subjectName}')">${alreadyToday?'✅ Done':'🔁 Revised Today'}</button>
+        </div>`;
+      }).join('')}
+    </div>`;
+  }
+
+  c.innerHTML=
+    renderGroup('🔴 Urgent — Revise Now', urgent, 'urgency-high')+
+    renderGroup('🟡 Due — Revise This Week', due, 'urgency-med')+
+    renderGroup('🟢 Good — Recently Revised', good, 'urgency-low');
+}
+
+function quickRevise(tid, subjectName){
+  const tr=getTR();
+  if(!tr[tid]) return;
+  const revs=tr[tid].revisions||[];
+  const today=todayStr();
+  if(revs[revs.length-1]===today){ toast('Already marked today!','info'); return; }
+  revs.push(today);
+  tr[tid].revisions=revs;
+  saveTR(tr);
+  renderOverall();
+  renderRevisionQueue();
+  toast(`🔁 ${subjectName} revision recorded!`,'ok');
+}
+// ════════════════════════════════════════
+//  BACKUP & RESTORE
+// ════════════════════════════════════════
+let _restoreData = null;
+
+async function renderBackupPage() {
+  refreshSyncUI();
+  const tests = await DB.all();
+  const graded = tests.filter(t => t.status === 'graded');
+  let totalAns = 0, totalNotes = 0;
+  tests.forEach(t => {
+    totalAns += Object.keys(t.answers || {}).length;
+    totalNotes += Object.keys(t.notes || {}).length;
+  });
+  document.getElementById('bkTotal').textContent = tests.length;
+  document.getElementById('bkGraded').textContent = graded.length;
+  document.getElementById('bkAnswers').textContent = totalAns.toLocaleString();
+  document.getElementById('bkNotes').textContent = totalNotes;
+
+  // Last backup badge
+  const lastBk = localStorage.getItem('tnpsc_last_backup');
+  const badge = document.getElementById('lastBackupBadge');
+  if (badge) {
+    badge.innerHTML = lastBk
+      ? `<span class="last-backup-badge">✅ Last: ${fdate(lastBk)}</span>`
+      : `<span class="last-backup-badge never-badge">⚠️ Never backed up</span>`;
+  }
+}
+
+async function exportBackup() {
+  try {
+    const tests = await DB.all();
+    if (!tests.length) { toast('No tests to backup yet', 'err'); return; }
+
+    // Strip PDF binary data — keep everything else
+    const exportTests = tests.map(t => {
+      const copy = { ...t };
+      delete copy.pdfData; // exclude binary PDF
+      copy.hasPDF = !!t.pdfData; // flag so user knows PDF was there
+      return copy;
+    });
+
+    const backup = {
+      _app: 'TNPSC Mentor',
+      _version: '4.0',
+      _exportDate: new Date().toISOString(),
+      _testCount: tests.length,
+      _gradedCount: tests.filter(t => t.status === 'graded').length,
+      tests: exportTests
+    };
+
+    const json = JSON.stringify(backup, null, 2);
+    const blob = new Blob([json], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    const dateStr = new Date().toISOString().slice(0, 10);
+    a.download = `tnpsc-mentor-backup-${dateStr}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+
+    // Save last backup time
+    localStorage.setItem('tnpsc_last_backup', new Date().toISOString());
+    toast(`✅ Backup of ${tests.length} tests downloaded!`, 'ok');
+    renderBackupPage(); // refresh badge
+  } catch(e) {
+    toast('Export failed: ' + e.message, 'err');
+    console.error(e);
+  }
+}
+
+function previewRestore(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const data = JSON.parse(ev.target.result);
+
+      // Validate it's a TNPSC Mentor backup
+      if (data._app !== 'TNPSC Mentor' || !Array.isArray(data.tests)) {
+        toast('❌ This is not a valid TNPSC Mentor backup file', 'err');
+        return;
+      }
+
+      _restoreData = data;
+
+      // Show drop zone as selected
+      document.getElementById('restoreDropText').textContent = `✅ ${file.name}`;
+      document.getElementById('restoreDrop').className = 'backup-drop loaded';
+
+      // Show preview
+      const rows = document.getElementById('previewRows');
+      const graded = data.tests.filter(t => t.status === 'graded').length;
+      let totalNotes = 0, totalBm = 0, totalAns = 0;
+      data.tests.forEach(t => {
+        totalNotes += Object.keys(t.notes || {}).length;
+        totalBm += (t.bookmarks || []).length;
+        totalAns += Object.keys(t.answers || {}).length;
+      });
+
+      rows.innerHTML = [
+        ['Backup Date', fdate(data._exportDate)],
+        ['Total Tests', data._testCount],
+        ['Graded Tests', graded],
+        ['Total Answers', totalAns.toLocaleString()],
+        ['Bookmarks', totalBm],
+        ['Notes', totalNotes],
+        ['PDFs', 'Not included — re-upload after restore'],
+      ].map(([l, v]) => `
+        <div class="bp-row">
+          <span style="color:var(--muted);font-weight:600;font-size:.72rem">${l}</span>
+          <span style="font-weight:700;font-size:.78rem">${v}</span>
+        </div>`).join('');
+
+      document.getElementById('backupPreview').style.display = 'block';
+      document.getElementById('restoreBtn').style.display = 'flex';
+    } catch(err) {
+      toast('❌ Could not read file — is it a valid backup?', 'err');
+    }
+  };
+  reader.readAsText(file);
+}
+
+async function doRestore() {
+  if (!_restoreData) return;
+  const data = _restoreData;
+
+  const confirmed = confirm(
+    `Restore ${data._testCount} tests from ${fdate(data._exportDate)}?
+
+This will merge with your current data. Tests with the same ID will be overwritten.`
+  );
+  if (!confirmed) return;
+
+  const btn = document.getElementById('restoreBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<div class="spin"></div> Restoring…';
+
+  try {
+    let count = 0;
+    for (const test of data.tests) {
+      // Restore without PDF (null pdfData)
+      test.pdfData = null;
+      await DB.put(test);
+      count++;
+    }
+    toast(`✅ ${count} tests restored successfully!`, 'ok');
+    // Reset UI
+    _restoreData = null;
+    document.getElementById('backupPreview').style.display = 'none';
+    document.getElementById('restoreBtn').style.display = 'none';
+    document.getElementById('restoreDrop').className = 'backup-drop';
+    document.getElementById('restoreDropText').textContent = 'Tap to select your backup JSON file';
+    document.getElementById('restoreFile').value = '';
+    renderBackupPage();
+    // Go to tests page to see restored tests
+    setTimeout(() => go('tests'), 1200);
+  } catch(e) {
+    toast('Restore failed: ' + e.message, 'err');
+    console.error(e);
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '✅ Restore Now';
+  }
+}
+
+// ════════════════════════════════════════
+//  ORIENTATION CHANGE HANDLER
+// ════════════════════════════════════════
+window.addEventListener('orientationchange', () => {
+  // Re-render current PDF page after rotation settles
+  setTimeout(() => {
+    if (PDFState.paper.doc) renderPage('paper');
+    if (PDFState.mark.doc)  renderPage('mark');
+  }, 350);
+});
+
+// Also handle resize (covers landscape/portrait switch on all devices)
+let _resizeTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(_resizeTimer);
+  _resizeTimer = setTimeout(() => {
+    if (PDFState.paper.doc) renderPage('paper');
+    if (PDFState.mark.doc)  renderPage('mark');
+  }, 300);
+});
 // ════════════════════════════════════════
 //  PWA — Service Worker + Install Prompt
 // ════════════════════════════════════════
@@ -1861,14 +3126,14 @@ function dismissInstall() {
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
   if (isIOS) {
     const foot = document.querySelector('.sidebar-foot');
-    if (foot) foot.innerHTML = 'iOS: Tap <b>Share → Add to Home Screen</b> to install 📲<br>TNPSC Mentor v4.0 · Data stays on your device 🔒';
+    if (foot) foot.innerHTML = 'iOS: Tap <b>Share → Add to Home Screen</b> to install 📲<br>TNPSC Mentor v5.3 · Data stays on your device 🔒';
   }
 })();
 // ════════════════════════════════════════
 //  INIT
 // ════════════════════════════════════════
 async function init(){
-  try{ await DB.open(); go('dash'); }
+  try{ await DB.open(); await initSync(); go('dash'); }
   catch(err){ document.body.innerHTML=`<div style="padding:40px;text-align:center;color:var(--red)"><h2>⚠️ Storage Error</h2><p>Could not open local database. Please use Chrome, Firefox or Edge.</p><p style="margin-top:8px;font-size:.78rem;color:var(--muted)">${err.message}</p></div>`; }
 }
 document.addEventListener('DOMContentLoaded',init);
@@ -1891,6 +3156,97 @@ document.addEventListener('DOMContentLoaded',init);
     </div>
   </div>
 </div>
+
+
+    <!-- ═══ SYLLABUS & REVISION TRACKER ═══ -->
+    <div class="page content" id="page-tracker">
+
+      <!-- Countdown -->
+      <div class="countdown-strip" id="cdStrip"></div>
+
+      <!-- Overall progress ring -->
+      <div class="tracker-overall">
+        <div class="overall-ring">
+          <svg width="72" height="72" viewBox="0 0 72 72">
+            <circle cx="36" cy="36" r="30" fill="none" stroke="#E4E2DC" stroke-width="7"/>
+            <circle cx="36" cy="36" r="30" fill="none" stroke="#E8960F" stroke-width="7"
+              stroke-linecap="round" id="overallArc"
+              stroke-dasharray="188.5" stroke-dashoffset="188.5"/>
+          </svg>
+          <div class="overall-ring-txt">
+            <div class="overall-ring-pct" id="overallPct">0%</div>
+            <div class="overall-ring-lbl">DONE</div>
+          </div>
+        </div>
+        <div class="overall-stats">
+          <div class="ov-stat"><div class="ov-stat-val" id="ovDone">0</div><div class="ov-stat-lbl">Completed</div></div>
+          <div class="ov-stat"><div class="ov-stat-val" id="ovLeft">63</div><div class="ov-stat-lbl">Remaining</div></div>
+          <div class="ov-stat"><div class="ov-stat-val" id="ovRevised">0</div><div class="ov-stat-lbl">Revised</div></div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tracker-tabs-wrap">
+        <button class="tr-tab active" id="trtab-syllabus" onclick="switchTrackerTab('syllabus')">📚 Syllabus (63 topics)</button>
+        <button class="tr-tab" id="trtab-revision" onclick="switchTrackerTab('revision')">🔁 Revision Queue</button>
+      </div>
+
+      <!-- Syllabus tab -->
+      <div id="trc-syllabus">
+        <div id="syllabusContent"></div>
+      </div>
+
+      <!-- Revision tab -->
+      <div id="trc-revision" style="display:none">
+        <div class="tip" style="margin-bottom:14px">
+          <div class="tip-icon">🔁</div>
+          <div><h4>Revision Queue</h4><p>Topics you've completed — sorted by urgency. Red = not revised yet. Tap <b>"Revised Today"</b> after each revision session.</p></div>
+        </div>
+        <div id="revisionQueueContent"></div>
+      </div>
+
+    </div>
+    <!-- ═══ BACKUP & RESTORE ═══ -->
+    <div class="page content" id="page-backup">
+      <div class="backup-hero">
+        <div class="backup-icon-wrap">💾</div>
+        <div>
+          <h2>Backup & Restore</h2>
+          <p>Export all your test scores, answers, notes and bookmarks as a JSON file. Import it anytime to restore — even on a new phone.</p>
+        </div>
+      </div>
+      <div class="backup-stats">
+        <div class="bk-stat"><div class="bk-stat-val" id="bkTotal">0</div><div class="bk-stat-lbl">Total Tests</div></div>
+        <div class="bk-stat"><div class="bk-stat-val" id="bkGraded">0</div><div class="bk-stat-lbl">Graded</div></div>
+        <div class="bk-stat"><div class="bk-stat-val" id="bkAnswers">0</div><div class="bk-stat-lbl">Answers Stored</div></div>
+        <div class="bk-stat"><div class="bk-stat-val" id="bkNotes">0</div><div class="bk-stat-lbl">Notes Written</div></div>
+      </div>
+      <div class="backup-section">
+        <div class="backup-section-hd"><span style="font-size:1.2rem">📤</span><h3>Export Backup</h3><div style="margin-left:auto" id="lastBackupBadge"></div></div>
+        <div class="backup-section-bd">
+          <div class="backup-info-row"><span class="backup-info-lbl">What's included</span><span class="backup-info-val">All scores, answers, notes, bookmarks ✅</span></div>
+          <div class="backup-info-row"><span class="backup-info-lbl">What's NOT included</span><span class="backup-info-val" style="color:var(--amber)">Question paper PDFs ⚠️</span></div>
+          <div class="backup-info-row"><span class="backup-info-lbl">File format</span><span class="backup-info-val">JSON — small & safe</span></div>
+          <div class="warn-box mt2"><span>💡</span><span>PDFs are not included to keep the backup file small. When you restore, re-upload the question paper PDF for each test — all your answers, scores, notes and bookmarks will still be there!</span></div>
+          <button class="btn btn-primary btn-lg btn-full" onclick="exportBackup()">📥 Download Backup File</button>
+        </div>
+      </div>
+      <div class="backup-section">
+        <div class="backup-section-hd"><span style="font-size:1.2rem">📂</span><h3>Restore from Backup</h3></div>
+        <div class="backup-section-bd">
+          <div class="warn-box"><span>⚠️</span><span>Restoring will <b>merge</b> the backup with your current data. Existing tests with the same ID will be overwritten.</span></div>
+          <div class="backup-drop" id="restoreDrop" onclick="document.getElementById('restoreFile').click()">
+            <div class="backup-drop-icon">📂</div>
+            <div style="font-size:.88rem;color:var(--muted)" id="restoreDropText">Tap to select your backup JSON file</div>
+            <div style="font-size:.73rem;color:var(--muted);margin-top:3px">Only .json backup files from TNPSC Mentor</div>
+          </div>
+          <input type="file" id="restoreFile" accept=".json,application/json" style="display:none" onchange="previewRestore(event)">
+          <div class="backup-preview" id="backupPreview"><h4>📋 Backup File Contents</h4><div id="previewRows"></div></div>
+          <button class="btn btn-green btn-lg btn-full" id="restoreBtn" onclick="doRestore()" style="display:none">✅ Restore Now</button>
+        </div>
+      </div>
+      <div class="tip"><div class="tip-icon">🧠</div><div><h4>Mentor's Advice on Backups</h4><p>Take a backup <b>after every 5 tests</b>. Save the JSON file to Google Drive or WhatsApp it to yourself. Chrome storage can be cleared anytime by the system — don't risk losing months of progress!</p></div></div>
+    </div>
 
 <!-- PWA Install Banner -->
 <div class="install-banner" id="installBanner">
